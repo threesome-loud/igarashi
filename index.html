@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IGARASHI — Pierce the Heavens</title>
+<meta name="description" content="Igarashi Clan — crimson-forged. Pierce the heavens." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loader" class="loader">
+  <svg class="loader-svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="crimsonFill" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%"  stop-color="#ff6a3d"/>
+        <stop offset="55%" stop-color="#dc143c"/>
+        <stop offset="100%" stop-color="#3d040f"/>
+      </linearGradient>
+      <text id="loaderText" x="600" y="160" text-anchor="middle"
+            font-family="Cinzel, serif" font-size="180" font-weight="900" letter-spacing="14">IGARASHI</text>
+      <clipPath id="textClip"><use href="#loaderText"/></clipPath>
+    </defs>
+    <use href="#loaderText" class="loader-outline"/>
+    <g clip-path="url(#textClip)">
+      <rect id="loaderFill" x="0" y="0" width="1200" height="260" fill="url(#crimsonFill)"/>
+      <path id="loaderWave1" d="M0 0 Q 60 -16 120 0 T 240 0 T 360 0 T 480 0 T 600 0 T 720 0 T 840 0 T 960 0 T 1080 0 T 1200 0 V260 H0 Z" fill="#ff2e4d" opacity="0.45"/>
+      <path id="loaderWave2" d="M0 0 Q 80 -22 160 0 T 320 0 T 480 0 T 640 0 T 800 0 T 960 0 T 1120 0 T 1280 0 V260 H0 Z" fill="#ff6a3d" opacity="0.55"/>
+    </g>
+  </svg>
+  <div class="loader-status">
+    <div class="loader-bar"><div class="loader-bar-fill" id="loaderBar"></div></div>
+    <div class="loader-text">
+      <span class="loader-label">LOADING</span>
+      <span class="loader-dots"><i></i><i></i><i></i></span>
+      <span class="loader-pct" id="loaderPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav class="island" id="nav">
+  <a href="#home"   class="island-link active" data-section="home">Home</a>
+  <a href="#lore"   class="island-link"        data-section="lore">Lore</a>
+  <a href="#ranks"  class="island-link"        data-section="ranks">Ranks</a>
+  <a href="#roster" class="island-link"        data-section="roster">Roster</a>
+  <a href="#events" class="island-link"        data-section="events">Events</a>
+  <a href="#join"   class="island-link island-cta" data-section="join">Join</a>
+</nav>
+<section id="home" class="section hero">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-blob blob-3"></div>
+  <div class="hero-kanji">五十嵐</div>
+
+  <div class="hero-content reveal">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span><span id="liveCount">—</span> souls in the storm</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="block">Adapt ; Evolve</span>
+      <span class="block text-gradient">Past The Igarashi</span>
+    </h1>
+    <p class="hero-motto">The Igarashi don't ask for entry. We bend the current and the heavens bow.</p>
+    <div class="hero-cta">
+      <a href="#join" class="btn btn-primary">Enlist Now</a>
+      <a href="#lore" class="btn btn-ghost">Read the Lore</a>
+    </div>
+  </div>
+</section>
+<section id="lore" class="section section-padded">
+  <div class="section-head reveal">
+    <h2 class="section-title">The <span class="text-gradient">Lore</span></h2>
+  </div>
+  <div class="bento-grid lore-bento">
+    <article class="bento-card bento-wide reveal">
+      <div class="card-num">01</div>
+      <h3>Origin</h3>
+      <p>Forged beneath a black tide, the Igarashi rose when the heavens fractured. Each member carries a fragment of that storm — a vow to climb until the sky itself bows.</p>
+    </article>
+    <article class="bento-card reveal">
+      <div class="card-num">02</div>
+      <h3>The Name</h3>
+      <p>Fifty storms, fifty oaths. We do not break. We bend the current.</p>
+    </article>
+    <article class="bento-card reveal">
+      <div class="card-num">03</div>
+      <h3>The Vow</h3>
+      <p>Loyalty above wins. Skill above noise. <em>No member fights alone.</em></p>
+    </article>
+    <article class="bento-card bento-tall reveal">
+      <div class="card-num">04</div>
+      <h3>The Crest</h3>
+      <p>To wear the crimson is to swear under storm and sea. The mark is permanent. The blood is louder than wins.</p>
+      <div class="crest-mark">五十嵐</div>
+    </article>
+  </div>
+</section>
+<section id="ranks" class="section section-padded section-alt">
+  <div class="section-head reveal">
+    <h2 class="section-title">The <span class="text-gradient">Hierarchy</span></h2>
+    <p class="section-sub">Pulled live from the server. Climb until you outrank the sky.</p>
+  </div>
+  <div class="rank-grid" id="rankGrid">
+    <div class="rank-card-skel"></div>
+    <div class="rank-card-skel"></div>
+    <div class="rank-card-skel"></div>
+    <div class="rank-card-skel"></div>
+  </div>
+</section>
+<section id="roster" class="section section-padded">
+  <div class="section-head reveal">
+    <h2 class="section-title">The <span class="text-gradient">Roster</span></h2>
+    <p class="section-sub">Every soul under the crest.</p>
+  </div>
+  <div class="roster-filters" id="rosterFilters"></div>
+  <div class="member-grid" id="memberGrid">
+    <div class="member-skel"></div><div class="member-skel"></div>
+    <div class="member-skel"></div><div class="member-skel"></div>
+    <div class="member-skel"></div><div class="member-skel"></div>
+  </div>
+  <div class="roster-meta" id="rosterMeta"></div>
+</section>
+<section id="events" class="section section-padded section-alt">
+  <div class="section-head reveal">
+    <h2 class="section-title">The <span class="text-gradient">Current Arc</span></h2>
+  </div>
+  <div class="events-bento">
+    <article class="event-card reveal">
+      <div class="event-date"><span class="event-day">SAT</span><span class="event-num">03</span></div>
+      <div class="event-body">
+        <span class="event-tag">WAR</span>
+        <h3>Sea Cup — Round of 16</h3>
+        <p>All ranks report. Briefing 30 min prior in #war-room.</p>
+      </div>
+    </article>
+    <article class="event-card reveal">
+      <div class="event-date"><span class="event-day">WED</span><span class="event-num">07</span></div>
+      <div class="event-body">
+        <span class="event-tag">MISSION</span>
+        <h3>Recruit Trial — Wave IV</h3>
+        <p>Five recruits. Three open slots. Trial by fire.</p>
+      </div>
+    </article>
+    <article class="event-card reveal">
+      <div class="event-date"><span class="event-day">FRI</span><span class="event-num">09</span></div>
+      <div class="event-body">
+        <span class="event-tag">RAID</span>
+        <h3>Friday Night Raid</h3>
+        <p>Open to all ranks. Bring loud headsets and louder energy.</p>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="join" class="section section-padded">
+  <div class="join-card reveal">
+    <div class="join-glow"></div>
+    <div class="join-inner">
+      <h2 class="section-title">Answer the <span class="text-gradient">Call</span></h2>
+      <p class="join-sub">Two doors. Walk through one and you're family.</p>
+      <div class="join-cta-row">
+        <a href="#" class="btn btn-primary btn-large" id="discord-link">Join the Discord</a>
+        <a href="#" class="btn btn-ghost btn-large" id="apply-link">Submit Application</a>
+      </div>
+      <div class="join-motto">════ THE STORM IS ALWAYS HIRING ════</div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-crest">五十嵐</div>
+    <p>© IGARASHI · Adapt, Evolve past the Igarashi.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
